@@ -1,0 +1,20 @@
+{
+  "browser": "edge",
+  "profile": "Default",
+  "cookies_file": "",
+  "output_dir": "D:\\素材",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "workers": 2,
+  "connections": 8,
+  "retries": 3,
+  "quality": "auto",
+  "filename_template": "{uploader}/{date}_{bvid}_{title}[{quality}]",
+  "skip_existing": true,
+  "keep_parts": false,
+  "max_playlist_items": 50,
+  "auto_open_browser": true,
+  "auto_capture": true,
+  "auto_capture_wait": 150,
+  "cancel_purge_parts": true
+}

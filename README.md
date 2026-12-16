@@ -1,7 +1,8 @@
 [README.md](https://github.com/user-attachments/files/36449115/README.md)
 # BiliFetch
 
-**定位**：面向 Windows 桌面用户的 B 站视频下载工具——复用浏览器已登录的 B 站会话，按策略自动选流，支持多线程分片下载、断点续传与 ffmpeg 无损合并；同时提供**本地 Web 控制台 + CLI**、**轻量浏览器扩展**（配合本地服务）与**独立浏览器扩展**（零本地依赖）三种形态。(本项目完全由 DeepSeek V4.1 Flash 1214生成并修改评审完成)
+**定位**：面向 Windows 桌面用户的 B 站视频下载工具——复用浏览器已登录的 B 站会话，按策略自动选流，支持多线程分片下载、断点续传与 ffmpeg 无损合并；同时提供**本地 Web 控制台 + CLI**、**轻量浏览器扩展**（配合本地服务）与**独立浏览器扩展**（零本地依赖）三种形态。
+(本项目完全由 DeepSeek V4.1 Flash 1214生成并修改评审完成)
 
 - 本地版核心：`bilidl.py`（Python 3.10+）＋ `browser_session.py`（Edge/Chrome 登录态抓取）＋ `web/index.html`（单文件控制台）
 - 轻量插件 `extension/` **v1.2.3**：把当前浏览器登录态同步给已配对的本地服务，一键下载

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<title>BiliFetch</title>
+</head>
+<body>
+  <div class="hd">
+    <span class="logo">BiliFetch</span>
+    <span class="dot wait" id="svc"></span><span id="svctxt">连接中…</span>
+  </div>
+
+  <div class="offline" id="offline"></div>
+
+  <div class="login">
+    <span id="logintxt">登录态未知</span>
+    <button class="mini" id="btnSync" style="display:none">同步登录态</button>
+  </div>
+
+  <div class="card">
+    <input id="url" placeholder="B 站链接 / BV 号">
+    <div class="fl">
+      <label>画质
+        <select id="preset">
+          <option value="auto" selected>最高画质优先</option>
+          <option value="1080p_high">1080P 高码率优先</option>
+          <option value="1080p">1080P（AVC 兼容）</option>
+          <option value="720p">720P</option>
+          <option value="audio">仅音频</option>
+        </select>
+      </label>
+      <label>分 P
+        <input id="pages" value="" placeholder="留空=全部(带?p仅该页) / 3 / 1-4">
+      </label>
+    </div>
+    <div class="btns">
+      <button class="primary" id="btnDl">下载到素材</button>
+      <button id="btnProbe">解析预览</button>
+    </div>
+    <p class="hint" id="hint">首次使用需先在控制台页脚复制“轻量插件配对码”完成配对；配对后每次下载前才会把登录态同步给本地服务。</p>
+  </div>
+
+  <div class="ft">
+    <a id="openConsole" href="http://127.0.0.1:8765/" target="_blank">打开完整控制台</a>
+    <span id="outdir"></span>
+  </div>
+  <div class="ft" style="padding-top:0">
+    <input id="token" type="password" placeholder="配对码 / 访问令牌（控制台页脚复制）">
+  </div>
+  <div class="ft" style="padding-top:0">
+    <input id="api" placeholder="服务地址（可选，如 http://127.0.0.1:8765）">
+    <button class="mini" id="btnPair">配对并连接</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "BiliFetch 视频下载",
+  "version": "2.1.4",
+  "description": "复用浏览器登录态，按最高画质下载 B 站视频；取流、分片下载与音视频合并全部在浏览器内完成，无需安装本地程序。",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "storage",
+    "downloads",
+    "offscreen",
+    "contextMenus",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BiliFetch 视频下载",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "media",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

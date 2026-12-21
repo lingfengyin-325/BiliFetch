@@ -1,0 +1,20 @@
+{
+  "name": "bilifetch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BiliFetch：面向 Windows 的 B 站视频下载工具（版本与 Node 测试配置；不参与运行时）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lingfengyin-325/BiliFetch.git"
+  },
+  "homepage": "https://github.com/lingfengyin-325/BiliFetch#readme",
+  "bugs": {
+    "url": "https://github.com/lingfengyin-325/BiliFetch/issues"
+  },
+  "scripts": {
+    "test": "node tests/test_mux.mjs && node tests/test_ext.mjs",
+    "test:ext": "node tests/test_mux.mjs && node tests/test_ext.mjs"
+  }
+}

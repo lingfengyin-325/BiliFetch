@@ -2265,7 +2265,7 @@ _PAIR_NONCES = {}          # 已用过的 X-BF-Pair nonce -> 过期时间（120s
 
 class Handler(BaseHTTPRequestHandler):
     engine: Engine = None
-    server_version = "BiliFetch/1.0"
+    server_version = "BiliFetch/1.0.0"
     MAX_BODY = 1 << 20          # 请求体上限 1 MiB
     timeout = 60                # 单连接空闲/慢读写超时，避免慢连接长期占用线程
     # 访问控制：默认本机回环模式（Host 回环 + Origin 白名单 + 拒绝跨站）；

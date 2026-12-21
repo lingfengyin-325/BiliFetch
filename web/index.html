@@ -227,7 +227,7 @@ body.off{padding-top:64px}
 <div id="offline">
   <b>未连接到 BiliFetch 本地服务</b> —— 当前页面没有后端，所有按钮都不会生效。<br>
   请访问启动时打印的控制台地址（默认 <a id="urlLink" href="http://127.0.0.1:8765/" target="_blank">http://127.0.0.1:8765/</a>，
-  或双击工具目录里的 <code>一键启动.bat</code> 自动打开）。直接双击 <code>web/index.html</code> 打开是无法工作的。
+  或双击工具目录里的 <code>start.bat</code> 自动打开）。直接双击 <code>web/index.html</code> 打开是无法工作的。
   <button id="btnRetry" style="margin-left:8px">重试连接</button>
 </div>
 <div id="fs" class="fs">
@@ -286,7 +286,7 @@ async function api(path, body) {
     });
   } catch (e) {
     showOffline(true);
-    throw new Error("无法连接本地服务：请用启动时打印的控制台地址（或一键启动.bat 自动打开），而不是直接打开 html 文件");
+    throw new Error("无法连接本地服务：请用启动时打印的控制台地址（或 start.bat 自动打开），而不是直接打开 html 文件");
   }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));

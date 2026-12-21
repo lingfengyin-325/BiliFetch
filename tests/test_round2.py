@@ -1155,7 +1155,7 @@ class TestReviewFixes(unittest.TestCase):
         import subprocess
         import sys as _sys
         r = subprocess.run([_sys.executable, str(Path(__file__).resolve().parents[1] / "bilidl.py"), "--help"],
-                           capture_output=True, text=True, timeout=20)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
         out = (r.stdout or "") + (r.stderr or "")
         self.assertIn("留空=默认", out)
         self.assertIn("显式 全部/all=强制全选", out)

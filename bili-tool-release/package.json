@@ -1,9 +1,0 @@
-{
-  "name": "bilifetch",
-  "private": true,
-  "type": "module",
-  "description": "测试用 package.json：仅用于把扩展 JS 标记为 ESM 以便 node 测试，本身不参与运行时",
-  "scripts": {
-    "test:ext": "node tests/test_mux.mjs && node tests/test_ext.mjs"
-  }
-}

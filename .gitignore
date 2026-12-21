@@ -1,0 +1,39 @@
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ---- 本机配置与登录态（含 Cookie，切勿提交）----
+config.json
+config.json.tmp
+config.json.*.tmp
+config.json.broken
+cookies.txt
+session.json
+.profile/
+
+# ---- 下载产物与半成品 ----
+downloads/
+素材/
+.parts/
+*.m4s
+*.m4a
+*.mp4
+*.part
+*.merging.*
+
+# ---- 浏览器加载扩展后生成的缓存 ----
+_metadata/
+node_modules/
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- 发布构建产物（只上传到 GitHub Releases，不提交）----
+dist/
+release/
+BiliFetch-*.zip

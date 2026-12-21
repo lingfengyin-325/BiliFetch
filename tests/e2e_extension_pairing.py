@@ -259,7 +259,7 @@ try:
         saved = json.loads((ROOT / "config.json").read_text("utf-8"))
         check("服务端登记已配对扩展 ID", EID in (saved.get("paired_extensions") or []), saved.get("paired_extensions"))
     else:
-        print("SKIP 真实服务配对与解析（未检测到运行中的本地服务或配对码；请先启动 一键启动.bat）")
+        print("SKIP 真实服务配对与解析（未检测到运行中的本地服务或配对码；请先启动 start.bat）")
     ws.close()
     bws.close()
 finally:

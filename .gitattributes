@@ -1,0 +1,10 @@
+# 批处理是 GBK + CRLF：必须按字节原样保存，禁止换行符转换
+*.bat -text
+
+# 其余文本统一 LF 入库
+*.py   text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.md   text eol=lf

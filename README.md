@@ -1,12 +1,11 @@
-[README.md](https://github.com/user-attachments/files/36449115/README.md)
 # BiliFetch
 
 **定位**：面向 Windows 桌面用户的 B 站视频下载工具——复用浏览器已登录的 B 站会话，按策略自动选流，支持多线程分片下载、断点续传与 ffmpeg 无损合并；同时提供**本地 Web 控制台 + CLI**、**轻量浏览器扩展**（配合本地服务）与**独立浏览器扩展**（零本地依赖）三种形态。
-(本项目完全由 DeepSeek V4.1 Flash 1214生成并修改评审完成)
 
 - 本地版核心：`bilidl.py`（Python 3.10+）＋ `browser_session.py`（Edge/Chrome 登录态抓取）＋ `web/index.html`（单文件控制台）
 - 轻量插件 `extension/` **v1.2.3**：把当前浏览器登录态同步给已配对的本地服务，一键下载
 - 独立插件 `extension-standalone/` **v2.1.4**：不依赖 Python/ffmpeg，取流、下载、合并全在浏览器内完成
+- 项目发布：**v1.0.0**（2026-12-21）｜[Releases](https://github.com/lingfengyin-325/BiliFetch/releases)｜[CHANGELOG.md](CHANGELOG.md)
 
 > 仅用于下载你有权获取的内容；请遵守 B 站用户协议与著作权规定，勿用于二次分发或商业用途。
 
@@ -42,7 +41,7 @@
 
 | 组件 | 版本 | 需要本地服务 | 说明 |
 |---|---|---|---|
-| `bilidl.py` + Web 控制台 / CLI | — | — | 完整功能：登录态抓取、画质策略、多连接分片、ffmpeg 合并、队列与目录管理 |
+| `bilidl.py` + Web 控制台 / CLI | 1.0.0 | — | 完整功能：登录态抓取、画质策略、多连接分片、ffmpeg 合并、队列与目录管理 |
 | `extension/`（轻量插件） | 1.2.3 | 是（首次使用需配对） | 读当前浏览器登录态同步给本地服务；当前页快捷下载与右键菜单 |
 | `extension-standalone/`（独立插件） | 2.1.4 | 否 | 独立安装/上架；取流、下载、合并、保存在浏览器内完成 |
 
@@ -66,10 +65,18 @@
 │   ├── e2e_extension_pairing.py    # 可选真实浏览器 E2E：轻量插件配对、令牌模式、控制台页面
 │   └── e2e_standalone_download.py  # 可选真实浏览器 E2E：独立插件下载落盘
 ├── requirements.txt
-├── package.json               # 仅让 node 以 ESM 运行 tests/*.mjs
-├── setup.bat / start.bat / 一键启动.bat
-├── README.md / LICENSE / .gitignore / .gitattributes
+├── package.json               # 项目版本、ESM 测试配置与 Node 测试脚本
+├── setup.bat                  # 创建 .venv 并安装依赖
+├── start.bat                  # 启动本地服务并打开控制台（nobrowser 只启服务）
+├── README.md / CHANGELOG.md / LICENSE
+├── .gitignore / .gitattributes
 ```
+
+### 版本与发布
+
+- 本地版项目版本为 `1.0.0`，与根目录 `package.json` 和本地服务响应中的 `BiliFetch/1.0.0` 保持一致。
+- 两个浏览器扩展按各自 `manifest.json` 独立版本化：轻量插件 `1.2.3`、独立插件 `2.1.4`，不强制与本地版同号。
+- 发布节点与下载包见 [GitHub Releases](https://github.com/lingfengyin-325/BiliFetch/releases)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。发布 ZIP 只作为 Release 附件提供，不提交到仓库；运行期配置、Cookie、`.venv/`、`.profile/` 和下载产物也不入库。
 
 ---
 
@@ -88,8 +95,8 @@
 ### 1. 本地版：安装与启动
 
 1. 双击 `setup.bat`：自动创建 `.venv` 并安装依赖（国内镜像）。首次运行或 `.venv` 搬迁/损坏时会自动校验 `import sys` 并重建
-2. 双击 `一键启动.bat`（`start.bat` 为同一入口别名）：启动本地服务并打开 `http://127.0.0.1:8765/`
-   - 服务已在运行时只打开控制台；`一键启动.bat nobrowser` 可只启服务不开浏览器
+2. 双击 `start.bat`：启动本地服务并打开 `http://127.0.0.1:8765/`
+   - 服务已在运行时只打开控制台；`start.bat nobrowser` 可只启服务不开浏览器
    - 关掉最小化服务窗口即停止服务
 3. 启动时自动检测登录态；无有效登录态会自动抓取一次（见「登录态」）
 4. 在控制台粘贴链接 → **解析** → 选画质/分P → **加入队列**
@@ -340,7 +347,7 @@ python tests/e2e_extension_pairing.py    # 伪造服务拒绝不泄凭据 / 令�
 python tests/e2e_standalone_download.py  # 真实下载、anchor+id 保存确认、ffprobe 校验
 ```
 
-`e2e_extension_pairing.py` 的真实服务阶段需先启动本地服务（`一键启动.bat`），未检测到服务时该项打印 SKIP。
+`e2e_extension_pairing.py` 的真实服务阶段需先启动本地服务（`start.bat`），未检测到服务时该项打印 SKIP。
 
 ---
 
